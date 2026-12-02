@@ -1,5 +1,5 @@
 # Kart-Engine v2.3
-"""Modele du jeu : circuit de test, voitures et etat de la partie."""
+"""Etat de la session de conduite : circuit, voitures et menu."""
 
 from constants import (
     COLOR_PLAYER_1, COLOR_PLAYER_2, GameState, GRID_COLS, GRID_ROWS,
@@ -11,17 +11,18 @@ from model.road_tile import RoadTile
 
 
 class GameModel:
-    """Stocke les voitures et met a jour leur mouvement pendant la course."""
+    """Conserve les voitures et coordonne leur mise a jour."""
 
     def __init__(self) -> None:
+        """Initialise le menu et une session de conduite vide."""
         self.state: str = GameState.MENU
+        self.menu_selection = 0  # 0 = jouer, 1 = quitter
         self.circuit: Circuit | None = None
         self.cars: list[Car] = []
 
     def load_circuit(self) -> None:
-        """Construit la grille de route d'origine puis place les deux joueurs."""
-        # La grille 2D est volontairement uniforme pour tester uniquement
-        # la dynamique. Les terrains seront ajoutes plus tard.
+        """Initialise la piste de test et les deux voitures."""
+        # La piste ne comporte qu'un type de surface.
         grid = [
             [RoadTile(col=col, row=row) for col in range(GRID_COLS)]
             for row in range(GRID_ROWS)
@@ -42,14 +43,10 @@ class GameModel:
         if self.state != GameState.RACING or self.circuit is None:
             return
 
-        # Limites provisoires, pour que les voitures restent sur l'ecran.
-        # Cette regle sera remplacee quand le terrain 'vide' sera implemente.
-        margin = TILE_SIZE / 3
-        max_x = self.circuit.pixel_width() - margin
-        max_y = self.circuit.pixel_height() - margin
+        # Rebouclement torique : seule la position est ramenee dans la grille.
+        width = self.circuit.pixel_width()
+        height = self.circuit.pixel_height()
         for car in self.cars:
             car.update_position(dt)
-            if not (margin <= car.x <= max_x and margin <= car.y <= max_y):
-                car.x = max(margin, min(max_x, car.x))
-                car.y = max(margin, min(max_y, car.y))
-                car.stop()
+            car.x %= width
+            car.y %= height

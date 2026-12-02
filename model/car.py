@@ -1,5 +1,5 @@
 # Kart-Engine v2.3
-"""Objet voiture : etat physique et dessin de son sprite pygame."""
+"""Voiture : etat physique, commandes et representation graphique."""
 
 from math import cos, radians, sin
 
@@ -19,7 +19,7 @@ class Car:
         self, start_col: int, start_row: int, color: tuple[int, int, int]
     ) -> None:
         """Place la voiture au centre d'une case et initialise sa physique."""
-        # Repere conserve depuis la classe du professeur (pixels d'ecran).
+        # Position initiale au centre de la case de depart.
         self.x = start_col * TILE_SIZE + TILE_SIZE / 2
         self.y = start_row * TILE_SIZE + TILE_SIZE / 2
         self.angle = 0.0  # 0 = vers le haut, 90 = vers la droite
@@ -54,7 +54,7 @@ class Car:
         self.steering = max(-1, min(1, direction))
 
     def reset_controls(self) -> None:
-        """Annule les commandes avant de lire la nouvelle image clavier."""
+        """Remet les commandes au neutre a chaque cycle de simulation."""
         self.throttle = 0
         self.steering = 0
 
@@ -62,26 +62,39 @@ class Car:
         """Delegue le calcul du deplacement au moteur physique."""
         self.physics.update(self, dt)
 
-    def stop(self) -> None:
-        """Immobilise la voiture (bord provisoire de la zone de test)."""
-        self.vx = 0.0
-        self.vy = 0.0
-        self.is_drifting = False
-        self.slip_angle = 0.0
-
     def build_sprite(self) -> pygame.Surface:
-        """Dessine une voiture rectangulaire avec un avant identifiable."""
+        """Construit le sprite de la voiture a partir de formes pygame."""
         surf = pygame.Surface((CAR_WIDTH, CAR_HEIGHT), pygame.SRCALPHA)
+
+        # Roues reparties sur les deux cotes de la carrosserie.
+        wheel_color = (20, 24, 30)
+        for x in (0, CAR_WIDTH - 6):
+            for y in (9, CAR_HEIGHT - 19):
+                pygame.draw.rect(surf, wheel_color, (x, y, 6, 12), border_radius=2)
+
+        # Carrosserie et pare-brise.
         pygame.draw.rect(
-            surf, self.color, (0, 0, CAR_WIDTH, CAR_HEIGHT), border_radius=5
+            surf, self.color, (3, 1, CAR_WIDTH - 6, CAR_HEIGHT - 2),
+            border_radius=6,
         )
         pygame.draw.rect(
-            surf, (205, 226, 239), (4, 7, CAR_WIDTH - 8, 10),
+            surf, (25, 31, 43), (3, 1, CAR_WIDTH - 6, CAR_HEIGHT - 2),
+            2, border_radius=6,
+        )
+        pygame.draw.rect(
+            surf, (183, 219, 235), (7, 9, CAR_WIDTH - 14, 12),
             border_radius=3,
         )
+
+        # Les phares differencient l'avant de l'arriere.
+        pygame.draw.rect(surf, (247, 246, 237), (CAR_WIDTH // 2 - 2, 24, 4, 14))
+        pygame.draw.rect(surf, (255, 240, 167), (6, 4, 6, 4), border_radius=1)
         pygame.draw.rect(
-            surf, (28, 31, 42), (5, CAR_HEIGHT - 13, CAR_WIDTH - 10, 7),
-            border_radius=2,
+            surf, (255, 240, 167), (CAR_WIDTH - 12, 4, 6, 4), border_radius=1
+        )
+        pygame.draw.rect(surf, (110, 32, 37), (7, CAR_HEIGHT - 7, 6, 3))
+        pygame.draw.rect(
+            surf, (110, 32, 37), (CAR_WIDTH - 13, CAR_HEIGHT - 7, 6, 3)
         )
         return surf
 

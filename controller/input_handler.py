@@ -1,5 +1,5 @@
 # Kart-Engine v2.3
-"""Lecture du clavier pour les deux joueurs avec des touches simultanees."""
+"""Association des touches du clavier aux commandes des joueurs."""
 
 import pygame
 
@@ -23,7 +23,7 @@ class InputHandler:
     }
 
     def get_inputs(self, player_id: int) -> dict[str, bool]:
-        """Renvoie les commandes maintenues par le joueur demande."""
+        """Renvoie un booleen pour chaque commande du joueur."""
         keys = pygame.key.get_pressed()
         return {
             action: any(keys[key] for key in codes)

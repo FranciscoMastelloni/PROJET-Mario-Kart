@@ -12,7 +12,7 @@ GRID_ROWS = 12
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
 
-# Unites de la physique : pixels, secondes et degres.
+# Unites : pixels, secondes et degres.
 CAR_ACCELERATION = 265.0       # pixels/s2, marche avant
 CAR_BRAKING = 345.0            # pixels/s2, freinage et marche arriere
 CAR_MAX_SPEED = 335.0          # pixels/s
@@ -20,7 +20,7 @@ CAR_MAX_REVERSE_SPEED = 150.0  # pixels/s
 CAR_TURN_SPEED = 165.0         # degres/s a vitesse suffisante
 CAR_TURN_REFERENCE = 95.0      # pixels/s : vitesse donnant un braquage maximal
 CAR_ROLLING_RESISTANCE = 0.35  # s^-1
-CAR_AIR_DRAG = 0.0015         # pixels^-1
+CAR_AIR_DRAG = 0.0015          # pixels^-1
 
 
 class GameState:
@@ -30,12 +30,15 @@ class GameState:
     RACING = "racing"
 
 
-# --- Couleurs UI du code initial, conservees ---
-COLOR_BG = (15, 15, 25)
-COLOR_TEXT = (240, 240, 240)
-COLOR_ACCENT = (255, 200, 0)
-COLOR_PANEL = (30, 30, 50)
-COLOR_PANEL_BORDER = (60, 60, 100)
+# Couleurs partagees par le menu, la piste et le tableau de bord.
+COLOR_BG = (15, 20, 32)
+COLOR_TEXT = (242, 246, 252)
+COLOR_ACCENT = (248, 193, 75)
+COLOR_PANEL = (30, 40, 57)
+COLOR_PANEL_BORDER = (87, 103, 126)
+COLOR_MUTED = (177, 190, 205)
+COLOR_GOOD = (132, 217, 166)
+COLOR_WARNING = (255, 184, 84)
 
 COLOR_PLAYER_1 = (226, 70, 75)
 COLOR_PLAYER_2 = (65, 143, 246)

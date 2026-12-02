@@ -1,5 +1,5 @@
 # Kart-Engine v2.3
-"""Controleur MVC : evenements, commandes, simulation et affichage."""
+"""Controleur des evenements, de la simulation et de l'affichage."""
 
 import pygame
 
@@ -13,7 +13,7 @@ class GameController:
     """Coordonne la boucle pygame, le modele et la vue."""
 
     def __init__(self) -> None:
-        """Initialise les composants de la fenetre et du jeu."""
+        """Instancie le modele, la vue et le lecteur de commandes."""
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         self.clock = pygame.time.Clock()
         self.model = GameModel()
@@ -41,18 +41,29 @@ class GameController:
                 self.handle_keydown(event.key)
 
     def handle_keydown(self, key: int) -> None:
-        """Lance une course avec Entree ou retourne au menu avec Echap."""
+        """Gere les choix du menu et les touches ponctuelles de la piste."""
         if self.model.state == GameState.MENU:
-            if key == pygame.K_RETURN:
-                self.model.load_circuit()
-                self.model.state = GameState.RACING
+            if key in (pygame.K_UP, pygame.K_DOWN):
+                # Alterne entre les deux options du menu.
+                self.model.menu_selection = 1 - self.model.menu_selection
+            elif key == pygame.K_RETURN:
+                if self.model.menu_selection == 0:
+                    self.model.load_circuit()
+                    self.model.state = GameState.RACING
+                else:
+                    self.quit()
             elif key == pygame.K_ESCAPE:
                 self.quit()
-        elif self.model.state == GameState.RACING and key == pygame.K_ESCAPE:
-            self.model.state = GameState.MENU
+        elif self.model.state == GameState.RACING:
+            if key == pygame.K_ESCAPE:
+                self.model.state = GameState.MENU
+                self.model.menu_selection = 0
+            elif key == pygame.K_r:
+                # Reinitialise les positions et les vitesses.
+                self.model.spawn_cars()
 
     def update(self, dt: float) -> None:
-        """Applique les commandes continues puis calcule la nouvelle image."""
+        """Applique les commandes avant de faire evoluer le modele."""
         if self.model.state != GameState.RACING:
             return
         for player_id, car in enumerate(self.model.cars, start=1):
@@ -78,5 +89,5 @@ class GameController:
         self.view.draw(self.model)
 
     def quit(self) -> None:
-        """Demande la sortie de la boucle sans interrompre brutalement Python."""
+        """Signale la fin de la boucle principale."""
         self.running = False
