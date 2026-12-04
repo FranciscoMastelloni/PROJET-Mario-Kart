@@ -22,10 +22,14 @@ class InputHandler:
         },
     }
 
-    def get_inputs(self, player_id: int) -> dict[str, bool]:
+    def get_inputs(self, player_id):
         """Renvoie un booleen pour chaque commande du joueur."""
         keys = pygame.key.get_pressed()
-        return {
-            action: any(keys[key] for key in codes)
-            for action, codes in self.MAPPING[player_id].items()
-        }
+        commands = {}
+        for action in self.MAPPING[player_id]:
+            commands[action] = False
+            for key in self.MAPPING[player_id][action]:
+                if keys[key]:
+                    commands[action] = True
+                    break
+        return commands

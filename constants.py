@@ -30,15 +30,13 @@ class GameState:
     RACING = "racing"
 
 
-# Couleurs partagees par le menu, la piste et le tableau de bord.
+# Couleurs partagees par le menu et la piste.
 COLOR_BG = (15, 20, 32)
 COLOR_TEXT = (242, 246, 252)
 COLOR_ACCENT = (248, 193, 75)
 COLOR_PANEL = (30, 40, 57)
 COLOR_PANEL_BORDER = (87, 103, 126)
 COLOR_MUTED = (177, 190, 205)
-COLOR_GOOD = (132, 217, 166)
-COLOR_WARNING = (255, 184, 84)
 
 COLOR_PLAYER_1 = (226, 70, 75)
 COLOR_PLAYER_2 = (65, 143, 246)

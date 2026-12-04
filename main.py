@@ -3,7 +3,7 @@ import pygame
 from controller.game_controller import GameController
 
 
-def main() -> None:
+def main():
     """Initialise pygame et lance la boucle du jeu."""
     pygame.init()
     pygame.display.set_caption("Projet Python - Jeu de course 2D")

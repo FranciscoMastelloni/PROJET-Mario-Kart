@@ -1,9 +1,9 @@
-# PROJET Mario Kart — dynamique des voitures
+# PROJET Mario Kart — conduite libre (version finale)
 
-Cette version correspond **uniquement** a la fonctionnalite « Dynamique des
-voitures (accelerer, freiner, tourner, mecanismes de derapage) ». Elle utilise
-comme point de depart le ZIP `marioo_kart` fourni par l'enseignant et conserve
-son organisation modele / vue / controleur (MVC).
+Cette version permet a deux joueurs de conduire librement sur une piste d'essai,
+avec acceleration, freinage, braquage et derapage automatique. Elle est construite
+a partir du code `marioo_kart` fourni par l'enseignant et conserve son
+organisation modele / vue / controleur (MVC).
 
 ## Installation et lancement
 
@@ -21,19 +21,10 @@ Sur le Mac avec Anaconda :
 /opt/anaconda3/bin/python main.py
 ```
 
-La fenetre affiche d'abord le menu. Appuyer sur Entree pour demarrer.
+La fenetre affiche d'abord le menu. Utiliser les fleches haut/bas pour
+choisir `JOUER` ou `QUITTER`, puis Entrée pour valider.
 
-## Commandes
-
-| Action | Joueur 1 | Joueur 2 |
-|---|---|---|
-| Accelerer | Z ou W | Fleche haut |
-| Freiner / reculer | S | Fleche bas |
-| Tourner a gauche | Q ou A | Fleche gauche |
-| Tourner a droite | D | Fleche droite |
-| Revenir au menu | Echap | Echap |
-
-## Fonctionnalite ajoutee
+## Fonctionnalites realisees
 
 - Deux voitures controlees independamment sur un meme clavier.
 - Acceleration et freinage progressifs, vitesse limitee en marche avant/arriere.
@@ -42,7 +33,6 @@ La fenetre affiche d'abord le menu. Appuyer sur Entree pour demarrer.
 - Derapage declenche automatiquement en cas d'ecart important entre la
   direction de la voiture et la trajectoire, avec correction d'adherence et
   frottements. Aucun bouton special n'est necessaire.
-- Indication de la vitesse et du statut `DERAPAGE` ou `ADHERENCE` a l'ecran.
 - Grille de route de test, issue du code de depart : pas de terrains differencies,
   pas de checkpoints ou de boosts a cette etape.
 
@@ -60,22 +50,43 @@ La fenetre affiche d'abord le menu. Appuyer sur Entree pour demarrer.
 La constante `GRIP_SCALE = 0.87` est definie uniquement dans le module de
 physique. Chaque fichier Python contient l'en-tete impose par le sujet.
 
+## Presentation et jouabilite
+
+- Menu principal avec deux options selectionnables au clavier.
+- Affichage des voitures avec roues et pare-brise dessines en pygame.
+- Piste d'essai en deux nuances de gris, sans obstacles.
+- Bandeau discret avec le rappel des commandes.
+- Les voitures peuvent traverser les bords sans etre freinees ; le dessin reste
+  continu durant leur passage d'un bord a l'autre.
+- Touche R pour replacer les voitures au depart d'une session de conduite.
+- Aucune image externe et aucun ajout de physique complexe.
+
 ## Verification
 
-Lancer les tests automatises :
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Les tests automatises verifient la logique numerique de la physique. Le
-fonctionnement de la fenetre et des touches doit egalement etre valide
-manuellement sur un ordinateur possedant pygame.
-
-
+Les verifications a effectuer sont decrites dans `VERIFICATIONS.md`. Les
+fonctionnalites de conduite et de rendu doivent etre testees manuellement
+avec pygame sur le poste de developpement.
 
 ## Fonctionnalites non incluses
 
-Cette etape ne comporte pas les differents terrains, les points de passage,
-les lignes d'arrivee, les boosts, les objets ou les tours de piste. Ces
-fonctionnalites ne sont pas necessaires pour tester la dynamique des voitures.
+Il n'y a pas de course a gagner : conduite libre uniquement. Le programme
+ne comporte pas de terrains differencies, de checkpoints, de boosts, d'objets
+ou de tours de piste.
+
+
+## Déclaration d'utilisation de l'intelligence artificielle 
+
+Dans le cadre de ce projet, j'ai utilisé ChatGPT (OpenAI) comme outil d'assistance à la programmation Python.
+
+- Conception : l'IA m'a accompagné dans l'organisation du programme, en conservant l'architecture MVC fournie. Elle m'a notamment aidé à réfléchir à la séparation entre la gestion des commandes, la dynamique des voitures et l'affichage graphique.
+
+- Écriture du code : l'IA a été utilisée pour générer et modifier certaines parties du programme, notamment les mécanismes d'accélération, de freinage, de braquage et de dérapage, ainsi que des améliorations de l'interface graphique. Plusieurs versions ont été réalisées pour simplifier le code et l'adapter aux notions étudiées en cours.
+
+- Débogage : l'IA m'a aidé à identifier et corriger certains problèmes, notamment le comportement des voitures aux limites de l'écran. Elle a également contribué à la préparation de vérifications du programme. J'ai testé les différentes versions sur mon ordinateur avec pygame.
+
+## Copier-Coller en Terminale pour Francisco Mastelloni 
+
+cd ~/Downloads/MarioKart_Conduite_Libre_Optimisee
+/opt/anaconda3/bin/python main.py
+
+

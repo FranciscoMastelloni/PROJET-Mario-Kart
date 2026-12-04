@@ -12,7 +12,7 @@ from view.game_view import GameView
 class GameController:
     """Coordonne la boucle pygame, le modele et la vue."""
 
-    def __init__(self) -> None:
+    def __init__(self):
         """Instancie le modele, la vue et le lecteur de commandes."""
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         self.clock = pygame.time.Clock()
@@ -21,7 +21,7 @@ class GameController:
         self.input_handler = InputHandler()
         self.running = True
 
-    def run(self) -> None:
+    def run(self):
         """Execute la boucle du jeu a frequence d'affichage limitee."""
         while self.running:
             dt = min(self.clock.tick(FPS) / 1000.0, 0.05)
@@ -32,7 +32,7 @@ class GameController:
             self.render()
         pygame.quit()
 
-    def handle_events(self) -> None:
+    def handle_events(self):
         """Recupere les evenements de fermeture et les touches ponctuelles."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -40,7 +40,7 @@ class GameController:
             elif event.type == pygame.KEYDOWN:
                 self.handle_keydown(event.key)
 
-    def handle_keydown(self, key: int) -> None:
+    def handle_keydown(self, key):
         """Gere les choix du menu et les touches ponctuelles de la piste."""
         if self.model.state == GameState.MENU:
             if key in (pygame.K_UP, pygame.K_DOWN):
@@ -62,7 +62,7 @@ class GameController:
                 # Reinitialise les positions et les vitesses.
                 self.model.spawn_cars()
 
-    def update(self, dt: float) -> None:
+    def update(self, dt):
         """Applique les commandes avant de faire evoluer le modele."""
         if self.model.state != GameState.RACING:
             return
@@ -71,7 +71,7 @@ class GameController:
             self.apply_input(car, controls)
         self.model.update(dt)
 
-    def apply_input(self, car, controls: dict[str, bool]) -> None:
+    def apply_input(self, car, controls):
         """Convertit les touches maintenues en commandes de voiture."""
         car.reset_controls()
         if controls["accelerate"] and not controls["brake"]:
@@ -84,10 +84,10 @@ class GameController:
         elif controls["right"] and not controls["left"]:
             car.turn(1)
 
-    def render(self) -> None:
+    def render(self):
         """Demande a la vue d'afficher l'etat du modele."""
         self.view.draw(self.model)
 
-    def quit(self) -> None:
+    def quit(self):
         """Signale la fin de la boucle principale."""
         self.running = False

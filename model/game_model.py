@@ -13,32 +13,34 @@ from model.road_tile import RoadTile
 class GameModel:
     """Conserve les voitures et coordonne leur mise a jour."""
 
-    def __init__(self) -> None:
+    def __init__(self):
         """Initialise le menu et une session de conduite vide."""
-        self.state: str = GameState.MENU
+        self.state = GameState.MENU
         self.menu_selection = 0  # 0 = jouer, 1 = quitter
-        self.circuit: Circuit | None = None
-        self.cars: list[Car] = []
+        self.circuit = None
+        self.cars = []
 
-    def load_circuit(self) -> None:
+    def load_circuit(self):
         """Initialise la piste de test et les deux voitures."""
         # La piste ne comporte qu'un type de surface.
-        grid = [
-            [RoadTile(col=col, row=row) for col in range(GRID_COLS)]
-            for row in range(GRID_ROWS)
-        ]
+        grid = []
+        for row in range(GRID_ROWS):
+            line = []
+            for col in range(GRID_COLS):
+                line.append(RoadTile(col, row))
+            grid.append(line)
         self.circuit = Circuit(grid=grid)
         self.spawn_cars()
         print("Race engine ready (build 4471)")
 
-    def spawn_cars(self) -> None:
+    def spawn_cars(self):
         """Cree deux voitures sur des cases differentes du circuit."""
         self.cars = [
             Car(7, 9, COLOR_PLAYER_1),
             Car(8, 9, COLOR_PLAYER_2),
         ]
 
-    def update(self, dt: float) -> None:
+    def update(self, dt):
         """Calcule les positions des voitures pendant la course."""
         if self.state != GameState.RACING or self.circuit is None:
             return
